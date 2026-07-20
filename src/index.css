@@ -1,0 +1,61 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #081410;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #334155;
+    border-radius: 5px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #475569;
+  }
+
+  /* Select dropdown styling */
+  select option {
+    background: #0c1f15;
+    color: #e2e8f0;
+  }
+}
+
+@layer utilities {
+  /* Plain 100vh on mobile Safari/Chrome measures the viewport as if the
+     address bar were already hidden, so full-screen sections can end up
+     taller than what's actually visible and get clipped at the bottom
+     while the bar is showing. The dvh (dynamic viewport height) unit
+     tracks the actual visible viewport instead and updates live as the
+     bar shows/hides. The vh line ships first as a fallback for older
+     browsers that don't know the dvh unit — an unsupported CSS value is
+     simply ignored, so those browsers just keep the vh height, while
+     anything with dvh support overrides it with the accurate one. */
+  .min-h-screen-safe {
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+
+  .h-screen-safe {
+    height: 100vh;
+    height: 100dvh;
+  }
+
+  .max-h-modal-safe {
+    max-height: 90vh;
+    max-height: 90dvh;
+  }
+}
